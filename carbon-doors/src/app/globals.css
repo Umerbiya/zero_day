@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0a0a0c;
+  --color-carbon: #16181d;
+  --color-gold: #c8a96a;
+  --color-alabaster: #f5f5f7;
+  --color-slate: #8e929b;
+  --font-display: var(--font-display-active), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body-active), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --font-display-active: var(--font-cormorant);
+  --font-body-active: var(--font-inter);
+}
+
+/* Amharic: swap to Ethiopic faces that carry the same editorial / clean contrast */
+html[lang="am"] {
+  --font-display-active: var(--font-serif-am);
+  --font-body-active: var(--font-sans-am);
+}
+
+html {
+  background: #0a0a0c;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: #0a0a0c;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(200, 169, 106, 0.35);
+}
+
+.font-display {
+  letter-spacing: -0.01em;
+}
+html[lang="am"] .font-display {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(200, 169, 106, 0.7), transparent);
+  height: 1px;
+}
+
+@layer components {
+.glass {
+  background: linear-gradient(160deg, rgba(30, 33, 39, 0.8), rgba(12, 13, 16, 0.72));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(200, 169, 106, 0.22);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #c8a96a;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.slide-in-right[data-state="open"] {
+  animation: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-in-right[data-state="closed"] {
+  animation: slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1) reverse forwards;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 169, 106, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(200, 169, 106, 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out 2;
+}
+
+/* Weave pattern used by the static (no-WebGL) door */
+.carbon-weave {
+  background-color: #101114;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.11) 0 5px, transparent 5px 10px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.55) 0 5px, transparent 5px 10px),
+    linear-gradient(100deg, rgba(255, 255, 255, 0.1), transparent 30%, rgba(255, 255, 255, 0.04) 70%, transparent);
+}
+
+/* Amharic (Ethiopic) has wider glyphs and no case: calmer scale and tracking */
+html[lang="am"] .hero-h1 {
+  font-size: clamp(1.9rem, 4.3vw, 4rem);
+  line-height: 1.2;
+}
+html[lang="am"] [class*="tracking-"],
+html[lang="am"] .eyebrow {
+  letter-spacing: 0.04em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
